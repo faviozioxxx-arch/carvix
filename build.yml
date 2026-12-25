@@ -1,0 +1,27 @@
+name: Build Carvix experimental JAR
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build JAR
+        run: python scripts/build.py
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: carvix-experimental-jar
+          path: build/libs/carvix-1.21.11-experimental.jar
